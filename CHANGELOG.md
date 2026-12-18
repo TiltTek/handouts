@@ -1,8 +1,26 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/handouts` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.0-alpha - 2026-12-18
+
+`Change` has a new case, `Withdrawn`, which a `match` over its cases must handle.
+
+### Added
+
+- `Change::Withdrawn`: a staged reveal withdrawn on its release, the handout revealed to as many audiences as the limit
+  allows, told apart from `Change::Unstaged`, which `unstage()` tells.
+
+### Security
+
+- `cue()` and `releaseDue()` check the limit of audiences again before revealing: staged reveals and disclosures were
+  bounded apart, so a handout could end up revealed to twice `Limits::$audiencePerHandout` audiences. A staged reveal
+  that would overflow the limit is withdrawn, told as `Change::Withdrawn`, and leaves its place in the batch to the next
+  one; revealing again to an audience already revealed to stays allowed (audit T-53).
 
 ## 0.1.0-alpha - 2026-11-26
 
