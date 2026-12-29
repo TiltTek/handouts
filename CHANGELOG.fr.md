@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1fe0b28fb1718688cdb92c9673b34cab92fb6f05ffd1c4df63bb37e7554946df -->
+<!-- phil-dev source-sha256=ca116dba191cac22682148bac60a86d0acea69efa83c63f04a851616def9612e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `tilttek/handouts` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-29
+
+`Contract\HandoutStore` a une nouvelle méthode, qu'un dépôt de l'application doit implémenter, et `Change` un nouveau
+cas, `Expired`, qu'un `match` sur ses cas doit traiter.
+
+### Ajouté
+
+- Révélations d'une durée limitée : `Handouts::reveal()` et `stage()` prennent `forSeconds`, de 1 à
+  `Handouts::MAX_SECONDS`, 30 jours. Dès que la durée est écoulée, `canSee()`, `visibleTo()`, `unseen()`, `audience()`
+  et `markSeen()` ne connaissent plus la révélation, sans aucun autre appel. Une révélation planifiée compte sa durée à
+  partir de son déclenchement.
+- `Disclosure::$until` et `isOver()`, `StagedReveal::$forSeconds`, et `Visible::$until`, le moment où un écran cache le
+  document.
+- `Handouts::clearExpired()` : retire les révélations dont la durée est écoulée, par lots, chacune annoncée comme
+  `Change::Expired`.
+- `Contract\HandoutStore::removeExpired()`, que `Store\InMemoryHandoutStore` implémente.
 
 ## 0.2.0-alpha - 2026-12-18
 
